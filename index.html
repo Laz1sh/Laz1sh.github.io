@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOSI - Altıgen strateji oyunu. 10 dilde, Android için ücretsiz.">
+    <title>NOSI - Altıgen Strateji Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5BA84A;
+            --primary-dark: #3B7A2E;
+            --bg: #0F2420;
+            --card: #1A3A33;
+            --text: #F7EEDA;
+            --muted: #A9C2BB;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 24px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 32px rgba(91, 168, 74, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .feature {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .feature h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .feature p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(91, 168, 74, 0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(91, 168, 74, 0.4);
+        }
+        .cta-button svg {
+            width: 24px;
+            height: 24px;
+        }
+        .languages {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .languages h2 {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+        .flags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 1.5rem;
+        }
+        footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">N</div>
+        <h1>NOSI</h1>
+        <p class="tagline">Altıgen Strateji Oyunu</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>Stratejik Derinlik</h3>
+                <p>Keşif + Rövanş sistemi ile benzersiz oynanış</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>Yapay Zeka</h3>
+                <p>4 zorluk seviyesi, Kolay'dan Uzman'a</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h3>10 Dil</h3>
+                <p>Türkçe, İngilizce, Almanca, Japonca ve daha fazlası</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Ücretsiz</h3>
+                <p>Reklamsız, satın alımsız, tamamen ücretsiz</p>
+            </div>
+        </div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.lazish.nosi" class="cta-button">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+            </svg>
+            Google Play'de İndir
+        </a>
+
+        <div class="languages">
+            <h2>Desteklenen Diller</h2>
+            <div class="flags">
+                <span title="Türkçe">🇹🇷</span>
+                <span title="English">🇬🇧</span>
+                <span title="Русский">🇷🇺</span>
+                <span title="Español">🇪🇸</span>
+                <span title="Português">🇧🇷</span>
+                <span title="Deutsch">🇩🇪</span>
+                <span title="العربية">🇸🇦</span>
+                <span title="日本語">🇯🇵</span>
+                <span title="Indonesia">🇮🇩</span>
+                <span title="简体中文">🇨🇳</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 NOSI | <a href="mailto:nosi@lazish.dev">İletişim</a> | <a href="https://github.com/Laz1sh/nosi">GitHub</a></p>
+        </footer>
+    </div>
+</body>
+</html>

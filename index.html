@@ -1,193 +1,119 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="NOSI - Altıgen strateji oyunu. 10 dilde, Android için ücretsiz.">
-    <title>NOSI - Altıgen Strateji Oyunu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #5BA84A;
-            --primary-dark: #3B7A2E;
-            --bg: #0F2420;
-            --card: #1A3A33;
-            --text: #F7EEDA;
-            --muted: #A9C2BB;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            text-align: center;
-        }
-        .logo {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            border-radius: 24px;
-            margin: 0 auto 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            font-weight: 700;
-            color: white;
-            box-shadow: 0 8px 32px rgba(91, 168, 74, 0.3);
-        }
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .tagline {
-            font-size: 1.2rem;
-            color: var(--muted);
-            margin-bottom: 32px;
-        }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 40px;
-        }
-        .feature {
-            background: var(--card);
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .feature-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-        .feature h3 {
-            font-size: 1rem;
-            margin-bottom: 4px;
-        }
-        .feature p {
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--primary);
-            color: white;
-            padding: 16px 32px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 16px rgba(91, 168, 74, 0.3);
-        }
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(91, 168, 74, 0.4);
-        }
-        .cta-button svg {
-            width: 24px;
-            height: 24px;
-        }
-        .languages {
-            margin-top: 40px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        .languages h2 {
-            font-size: 1rem;
-            color: var(--muted);
-            margin-bottom: 16px;
-            font-weight: 400;
-        }
-        .flags {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 1.5rem;
-        }
-        footer {
-            margin-top: 60px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOSI: Logic Strategy Game</title>
+  <meta name="description" content="A two-player strategy game on a hex board. Read the numbers, find the hidden towers and besiege them before your opponent does.">
+  <link rel="canonical" href="https://nosigame.me/">
+  <link rel="alternate" hreflang="en" href="https://nosigame.me/">
+  <link rel="alternate" hreflang="tr" href="https://nosigame.me/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://nosigame.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nosigame.me/">
+  <meta property="og:title" content="NOSI: Logic Strategy Game">
+  <meta property="og:description" content="A two-player strategy game on a hex board. Read the numbers, find the hidden towers and besiege them before your opponent does.">
+  <meta property="og:image" content="https://nosigame.me/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOSI: Logic Strategy Game">
+  <meta name="twitter:description" content="A two-player strategy game on a hex board. Read the numbers, find the hidden towers and besiege them before your opponent does.">
+  <meta name="twitter:image" content="https://nosigame.me/img/og-en.jpg">
+  <link rel="icon" href="/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="logo">N</div>
-        <h1>NOSI</h1>
-        <p class="tagline">Altıgen Strateji Oyunu</p>
-        
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">🎯</div>
-                <h3>Stratejik Derinlik</h3>
-                <p>Keşif + Rövanş sistemi ile benzersiz oynanış</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">🤖</div>
-                <h3>Yapay Zeka</h3>
-                <p>4 zorluk seviyesi, Kolay'dan Uzman'a</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">🌍</div>
-                <h3>10 Dil</h3>
-                <p>Türkçe, İngilizce, Almanca, Japonca ve daha fazlası</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">📱</div>
-                <h3>Ücretsiz</h3>
-                <p>Reklamsız, satın alımsız, tamamen ücretsiz</p>
-            </div>
-        </div>
-
-        <a href="https://play.google.com/store/apps/details?id=com.lazish.nosigza" class="cta-button">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-            </svg>
-            Google Play'de İndir
-        </a>
-
-        <div class="languages">
-            <h2>Desteklenen Diller</h2>
-            <div class="flags">
-                <span title="Türkçe">🇹🇷</span>
-                <span title="English">🇬🇧</span>
-                <span title="Русский">🇷🇺</span>
-                <span title="Español">🇪🇸</span>
-                <span title="Português">🇧🇷</span>
-                <span title="Deutsch">🇩🇪</span>
-                <span title="العربية">🇸🇦</span>
-                <span title="日本語">🇯🇵</span>
-                <span title="Indonesia">🇮🇩</span>
-                <span title="简体中文">🇨🇳</span>
-            </div>
-        </div>
-
-        <footer>
-            <p>© 2026 NOSI | <a href="mailto:nosi@lazish.dev">İletişim</a></p>
-        </footer>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/">NOSI</a>
+      <a class="lang-link" href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
     </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="/img/hero.jpg" width="2400" height="775" alt="Two players leaning over a hex board in a green valley">
+      </div>
+      <div class="wrap hero-content">
+        <h1 id="hero-title">Never obvious, sharp intellect</h1>
+        <p class="hero-lead">A two-player strategy game on a hex board. Read the numbers, find the hidden towers and besiege them before your opponent does.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/nosi/botu-yen/?dil=en">Play a puzzle in your browser</a>
+          <p class="store-note">Coming soon to Google Play</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it plays</h2>
+        <ol class="steps">
+          <li class="step">
+            <img class="step-img" src="/img/en-scout.jpg" width="684" height="1512" loading="lazy" alt="Phone screen showing numbered hex cells around hidden towers and castles">
+            <h3>Read the numbers</h3>
+            <p>Every cell you open shows how many towers and castles touch it.</p>
+          </li>
+          <li class="step">
+            <img class="step-img" src="/img/en-besiege.jpg" width="684" height="1512" loading="lazy" alt="Phone screen showing towers taken by each player on the hex board">
+            <h3>Besiege and take</h3>
+            <p>Be the first to open 3 of the 6 cells around a tower and it is yours.</p>
+          </li>
+          <li class="step">
+            <img class="step-img" src="/img/en-play.jpg" width="684" height="1512" loading="lazy" alt="Phone screen showing opponent choices including offline computer levels and pass-and-play">
+            <h3>Pick your opponent</h3>
+            <p>Play the computer offline at four levels, or a friend on the same phone.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ways-title">
+      <div class="wrap">
+        <h2 id="ways-title">Ways to play</h2>
+        <dl class="modes-list">
+          <div class="mode-item">
+            <dt>Ranked</dt>
+            <dd>Two games on one board. The colours swap in the rematch, so both players get both sides.</dd>
+          </div>
+          <div class="mode-item">
+            <dt>Puzzles</dt>
+            <dd>One new puzzle a day, plus more to solve at your own pace.</dd>
+          </div>
+          <div class="mode-item">
+            <dt>Friends</dt>
+            <dd>Add a friend by code or QR, play live or at your own pace, and replay finished matches.</dd>
+          </div>
+          <div class="mode-item">
+            <dt>Clans</dt>
+            <dd>Share one code with your family, class or café table, and everyone can play everyone.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="name-title">
+      <div class="wrap">
+        <h2 id="name-title">The name</h2>
+        <p class="name-copy">"Nosi" means mind, intellect and reason in Laz, an endangered language of the Black Sea coast. There is no chat, there are no ads and nothing to buy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <span class="footer-contact">Contact: <a class="footer-link" href="mailto:lazish.language@gmail.com">lazish.language@gmail.com</a></span>
+        <a class="footer-link" href="/nosi/privacy.html">Privacy Policy</a>
+        <a class="footer-link" href="/nosi/delete-account.html">Delete your account</a>
+      </div>
+      <div class="footer-row" aria-label="Other languages">
+        <a class="footer-link" href="/nosi/ru/" lang="ru" hreflang="ru">Русский</a>
+        <a class="footer-link" href="/nosi/es/" lang="es" hreflang="es">Español</a>
+        <a class="footer-link" href="/nosi/pt/" lang="pt" hreflang="pt">Português</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

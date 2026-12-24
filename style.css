@@ -143,7 +143,7 @@ a:hover {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 14%;
+  height: 10%;
   background: linear-gradient(to bottom, rgba(12, 42, 38, 0), var(--bg));
   pointer-events: none;
 }
@@ -196,31 +196,12 @@ h3 {
   gap: 16px 24px;
 }
 
-.btn-primary {
-  font-family: "Baloo 2", system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 1.125rem;
-  line-height: 1.2;
-  color: var(--bg-deep);
-  background-color: var(--amber);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 10px;
-}
-
-.btn-primary:hover {
-  color: var(--bg-deep);
-  background-color: #f6bd4f;
-}
-
 .store-note {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
+  color: var(--amber);
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
 }
 
 /* Sections */
@@ -341,9 +322,9 @@ h3 {
   }
 
   .hero-media img {
-    height: 300px;
+    height: 330px;
     object-fit: cover;
-    object-position: 51% center;
+    object-position: center;
   }
 
   .hero-content {

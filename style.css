@@ -292,6 +292,10 @@ h3 {
   font-size: 1.0625rem;
 }
 
+.name-copy + .name-copy {
+  margin-top: 0.75em;
+}
+
 /* Footer */
 .site-footer {
   background-color: var(--bg-deep);

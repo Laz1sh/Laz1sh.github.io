@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosi: 今日のパズル、解ける？</title>
+  <meta name="description" content="今日は全員同じパズル。遊べるのは一度だけです。">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nosi">
+  <meta property="og:url" content="https://nosigame.me/daily/ja/">
+  <meta property="og:title" content="今日のパズル、解ける？">
+  <meta property="og:description" content="今日は全員同じパズル。遊べるのは一度だけです。">
+  <meta property="og:image" content="https://nosigame.me/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    main { padding-block: 40px 64px; }
+    h1 { max-width: none; }
+    h2 { margin: 48px 0 16px; }
+    .android .iphone-only, .iphone .android-only { display: none; }
+    .android-only + .iphone-only { margin-top: 24px; }
+  </style>
+  <script>
+    var ua = navigator.userAgent;
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.className = iphone ? "iphone" : /Android/.test(ua) ? "android" : "";
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner"><a class="wordmark" href="/">Nosi</a></div>
+  </header>
+  <main class="wrap">
+    <h1>今日のパズル、解ける？</h1>
+    <p class="hero-lead">今日は全員同じパズル。遊べるのは一度だけです。</p>
+    <a class="store-button" href="nosi://daily">Nosiで開く</a>
+    <h2>Nosiをまだ持っていない？</h2>
+    <div class="android-only">
+      <a class="store-button" href="https://play.google.com/apps/testing/com.lazish.nosi">Android版テストに参加</a>
+      <p class="store-hint">テストリストに登録されたGoogle Playアカウントでのみ使えます。 <a href="/">テストへの参加方法</a></p>
+    </div>
+    <div class="iphone-only">
+      <p class="store-hint">iPhone版はまだテスト中です。 <a href="/">テストへの参加方法</a></p>
+    </div>
+  </main>
+</body>
+</html>

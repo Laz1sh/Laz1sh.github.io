@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KDNMC6CQZY.com.lazish.nosi"],
+        "components": [
+          { "/": "/daily" },
+          { "/": "/daily/*" },
+          { "/": "/nosi/" },
+          { "/": "/nosi/??/" }
+        ]
+      }
+    ]
+  }
+}

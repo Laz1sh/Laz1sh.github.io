@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosi: هل تستطيع حل لغز اليوم؟</title>
+  <meta name="description" content="اللغز نفسه للجميع اليوم، ويُلعب مرة واحدة.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nosi">
+  <meta property="og:url" content="https://nosigame.me/daily/ar/">
+  <meta property="og:title" content="هل تستطيع حل لغز اليوم؟">
+  <meta property="og:description" content="اللغز نفسه للجميع اليوم، ويُلعب مرة واحدة.">
+  <meta property="og:image" content="https://nosigame.me/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    main { padding-block: 40px 64px; }
+    h1 { max-width: none; }
+    h2 { margin: 48px 0 16px; }
+    .android .iphone-only, .iphone .android-only { display: none; }
+    .android-only + .iphone-only { margin-top: 24px; }
+  </style>
+  <script>
+    var ua = navigator.userAgent;
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.className = iphone ? "iphone" : /Android/.test(ua) ? "android" : "";
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner"><a class="wordmark" href="/">Nosi</a></div>
+  </header>
+  <main class="wrap">
+    <h1>هل تستطيع حل لغز اليوم؟</h1>
+    <p class="hero-lead">اللغز نفسه للجميع اليوم، ويُلعب مرة واحدة.</p>
+    <a class="store-button" href="nosi://daily">افتح في Nosi</a>
+    <h2>ليس لديك Nosi بعد؟</h2>
+    <div class="android-only">
+      <a class="store-button" href="https://play.google.com/apps/testing/com.lazish.nosi">احصل على نسخة أندرويد التجريبية</a>
+      <p class="store-hint">تعمل فقط لحسابات Google Play المسجلة في قائمة الاختبار. <a href="/">كيف تنضم إلى الاختبار</a></p>
+    </div>
+    <div class="iphone-only">
+      <p class="store-hint">نسخة iPhone ما زالت قيد الاختبار. <a href="/">كيف تنضم إلى الاختبار</a></p>
+    </div>
+  </main>
+</body>
+</html>

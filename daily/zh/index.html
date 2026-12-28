@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosi: 你能解开今天的谜题吗？</title>
+  <meta name="description" content="今天所有人的谜题都一样，只能玩一次。">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nosi">
+  <meta property="og:url" content="https://nosigame.me/daily/zh/">
+  <meta property="og:title" content="你能解开今天的谜题吗？">
+  <meta property="og:description" content="今天所有人的谜题都一样，只能玩一次。">
+  <meta property="og:image" content="https://nosigame.me/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/icon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    main { padding-block: 40px 64px; }
+    h1 { max-width: none; }
+    h2 { margin: 48px 0 16px; }
+    .android .iphone-only, .iphone .android-only { display: none; }
+    .android-only + .iphone-only { margin-top: 24px; }
+  </style>
+  <script>
+    var ua = navigator.userAgent;
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.className = iphone ? "iphone" : /Android/.test(ua) ? "android" : "";
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner"><a class="wordmark" href="/">Nosi</a></div>
+  </header>
+  <main class="wrap">
+    <h1>你能解开今天的谜题吗？</h1>
+    <p class="hero-lead">今天所有人的谜题都一样，只能玩一次。</p>
+    <a class="store-button" href="nosi://daily">在 Nosi 中打开</a>
+    <h2>还没有 Nosi？</h2>
+    <div class="android-only">
+      <a class="store-button" href="https://play.google.com/apps/testing/com.lazish.nosi">获取安卓测试版</a>
+      <p class="store-hint">仅限测试名单中的 Google Play 账号使用。 <a href="/">如何参加测试</a></p>
+    </div>
+    <div class="iphone-only">
+      <p class="store-hint">iPhone 版仍在测试中。 <a href="/">如何参加测试</a></p>
+    </div>
+  </main>
+</body>
+</html>

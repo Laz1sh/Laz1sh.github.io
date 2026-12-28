@@ -7,7 +7,7 @@ import html, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 # The store links go in when every step is finished (Lazish, 28 Dec 2026); while one is empty the page says how to join the test.
 ANDROID = "https://play.google.com/apps/testing/com.lazish.nosi"
-IPHONE = ""
+IPHONE = "https://testflight.apple.com/join/dP4mPbZU"
 
 # title, lead, open, no game yet, Android button, Android note, iPhone button, iPhone note, no link yet, how to join
 TEXT = {

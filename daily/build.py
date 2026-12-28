@@ -5,54 +5,61 @@ Run from anywhere: python3 daily/build.py"""
 import html, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-ANDROID = "https://play.google.com/apps/testing/com.lazish.nosi"
-IPHONE = ""  # The public TestFlight link; while empty the page says how to ask for a place.
+# The store links go in when every step is finished (Lazish, 28 Dec 2026); while one is empty the page says how to join the test.
+ANDROID = ""
+IPHONE = ""
 
-# title, lead, open, no game yet, Android button, Android note, iPhone button, iPhone note, iPhone without a link, how to join
+# title, lead, open, no game yet, Android button, Android note, iPhone button, iPhone note, no link yet, how to join
 TEXT = {
     "tr": ("Günün bulmacasını çözebilir misin?", "Bugün herkese aynı bulmaca, bir kez oynanır.", "Nosi'de aç", "Nosi sende yok mu?",
            "Android test sürümünü al", "Yalnızca Google Play hesabı test listesinde olanlarda çalışır.",
-           "iPhone test sürümünü al", "Apple'ın TestFlight uygulamasıyla kurulur.", "iPhone sürümü hâlâ test ediliyor.", "Teste nasıl katılırım?"),
+           "iPhone test sürümünü al", "Apple'ın TestFlight uygulamasıyla kurulur.", "Nosi hâlâ test ediliyor.", "Teste nasıl katılırım?"),
     "en": ("Can you solve today's puzzle?", "The same puzzle for everyone today, played once.", "Open in Nosi", "Don't have Nosi yet?",
            "Get the Android test version", "Works only for Google Play accounts on the test list.",
-           "Get the iPhone test version", "Installs with Apple's TestFlight app.", "The iPhone version is still being tested.", "How to join the test"),
+           "Get the iPhone test version", "Installs with Apple's TestFlight app.", "Nosi is still being tested.", "How to join the test"),
     "ru": ("Решишь сегодняшнюю головоломку?", "Сегодня у всех одна и та же головоломка, сыграть можно один раз.", "Открыть в Nosi", "Ещё нет Nosi?",
            "Тестовая версия для Android", "Работает только для аккаунтов Google Play из списка тестировщиков.",
-           "Тестовая версия для iPhone", "Устанавливается через приложение TestFlight от Apple.", "Версия для iPhone ещё тестируется.", "Как присоединиться к тесту"),
+           "Тестовая версия для iPhone", "Устанавливается через приложение TestFlight от Apple.", "Nosi ещё тестируется.", "Как присоединиться к тесту"),
     "es": ("¿Puedes resolver el puzle de hoy?", "Hoy es el mismo puzle para todos y se juega una vez.", "Abrir en Nosi", "¿Aún no tienes Nosi?",
            "Versión de prueba para Android", "Solo funciona con cuentas de Google Play de la lista de prueba.",
-           "Versión de prueba para iPhone", "Se instala con la app TestFlight de Apple.", "La versión para iPhone aún está en pruebas.", "Cómo participar en la prueba"),
+           "Versión de prueba para iPhone", "Se instala con la app TestFlight de Apple.", "Nosi aún está en pruebas.", "Cómo participar en la prueba"),
     "pt": ("Você consegue resolver o quebra-cabeça de hoje?", "Hoje é o mesmo para todos e só se joga uma vez.", "Abrir no Nosi", "Ainda não tem o Nosi?",
            "Versão de teste para Android", "Só funciona com contas do Google Play na lista de teste.",
-           "Versão de teste para iPhone", "Instala-se com o app TestFlight da Apple.", "A versão para iPhone ainda está em teste.", "Como participar do teste"),
+           "Versão de teste para iPhone", "Instala-se com o app TestFlight da Apple.", "O Nosi ainda está em teste.", "Como participar do teste"),
     "de": ("Schaffst du das heutige Rätsel?", "Heute für alle dasselbe Rätsel, nur einmal spielbar.", "In Nosi öffnen", "Noch kein Nosi?",
            "Android-Testversion holen", "Funktioniert nur mit Google-Play-Konten auf der Testliste.",
-           "iPhone-Testversion holen", "Wird mit Apples App TestFlight installiert.", "Die iPhone-Version wird noch getestet.", "So machst du beim Test mit"),
+           "iPhone-Testversion holen", "Wird mit Apples App TestFlight installiert.", "Nosi wird noch getestet.", "So machst du beim Test mit"),
     "ar": ("هل تستطيع حل لغز اليوم؟", "اللغز نفسه للجميع اليوم، ويُلعب مرة واحدة.", "افتح في Nosi", "ليس لديك Nosi بعد؟",
            "احصل على نسخة أندرويد التجريبية", "تعمل فقط لحسابات Google Play المسجلة في قائمة الاختبار.",
-           "احصل على نسخة iPhone التجريبية", "تُثبَّت عبر تطبيق TestFlight من Apple.", "نسخة iPhone ما زالت قيد الاختبار.", "كيف تنضم إلى الاختبار"),
+           "احصل على نسخة iPhone التجريبية", "تُثبَّت عبر تطبيق TestFlight من Apple.", "ما زالت Nosi قيد الاختبار.", "كيف تنضم إلى الاختبار"),
     "ja": ("今日のパズル、解ける？", "今日は全員同じパズル。遊べるのは一度だけです。", "Nosiで開く", "Nosiをまだ持っていない？",
            "Android版テストに参加", "テストリストに登録されたGoogle Playアカウントでのみ使えます。",
-           "iPhone版テストに参加", "AppleのTestFlightアプリでインストールします。", "iPhone版はまだテスト中です。", "テストへの参加方法"),
+           "iPhone版テストに参加", "AppleのTestFlightアプリでインストールします。", "Nosiはまだテスト中です。", "テストへの参加方法"),
     "id": ("Bisakah kamu memecahkan teka-teki hari ini?", "Teka-teki yang sama untuk semua hari ini, dimainkan sekali.", "Buka di Nosi", "Belum punya Nosi?",
            "Dapatkan versi uji Android", "Hanya untuk akun Google Play yang ada di daftar penguji.",
-           "Dapatkan versi uji iPhone", "Dipasang lewat aplikasi TestFlight dari Apple.", "Versi iPhone masih diuji.", "Cara ikut menguji"),
+           "Dapatkan versi uji iPhone", "Dipasang lewat aplikasi TestFlight dari Apple.", "Nosi masih diuji.", "Cara ikut menguji"),
     "zh": ("你能解开今天的谜题吗？", "今天所有人的谜题都一样，只能玩一次。", "在 Nosi 中打开", "还没有 Nosi？",
            "获取安卓测试版", "仅限测试名单中的 Google Play 账号使用。",
-           "获取 iPhone 测试版", "通过 Apple 的 TestFlight 应用安装。", "iPhone 版仍在测试中。", "如何参加测试"),
+           "获取 iPhone 测试版", "通过 Apple 的 TestFlight 应用安装。", "Nosi 仍在测试中。", "如何参加测试"),
 }
 
 
 def page(lang, home):
     raw = TEXT[lang]
-    title, lead, open_, none, android, android_note, iphone, iphone_note, iphone_ask, join_text = (html.escape(t, quote=False) for t in raw)
+    title, lead, open_, none, android, android_note, iphone, iphone_note, testing, join_text = (html.escape(t, quote=False) for t in raw)
     front = "/tr/" if lang == "tr" else "/"
     join = f'<a href="{front}">{join_text}</a>'  # the homepage says how to ask for a place
     url = "https://nosigame.me/daily/" + ("" if home else lang + "/")
     picture = "tr" if lang == "tr" else "en"
     attr = html.escape(raw[0]), html.escape(raw[1])
-    iphone_part = (f'<a class="store-button" href="{IPHONE}">{iphone}</a>\n      <p class="store-hint">{iphone_note}</p>' if IPHONE
-                   else f'<p class="store-hint">{iphone_ask} {join}</p>')
+    ask = f'<p class="store-hint">{testing} {join}</p>'
+    android_part = f'<a class="store-button" href="{ANDROID}">{android}</a>\n      <p class="store-hint">{android_note} {join}</p>'
+    iphone_part = f'<a class="store-button" href="{IPHONE}">{iphone}</a>\n      <p class="store-hint">{iphone_note}</p>'
+    if ANDROID or IPHONE:
+        get = (f'<div class="android-only">\n      {android_part if ANDROID else ask}\n    </div>\n'
+               f'    <div class="iphone-only">\n      {iphone_part if IPHONE else ask}\n    </div>')
+    else:
+        get = ask
     # /daily/ itself goes on to the reader's language; each language keeps its own page for the preview card.
     choose = ("""
   <script>
@@ -101,13 +108,7 @@ def page(lang, home):
     <p class="hero-lead">{lead}</p>
     <a class="store-button" href="nosi://daily">{open_}</a>
     <h2>{none}</h2>
-    <div class="android-only">
-      <a class="store-button" href="{ANDROID}">{android}</a>
-      <p class="store-hint">{android_note} {join}</p>
-    </div>
-    <div class="iphone-only">
-      {iphone_part}
-    </div>
+    {get}
   </main>
 </body>
 </html>
